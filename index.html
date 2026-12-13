@@ -38,7 +38,7 @@ nav a:hover{opacity:.6}
 <nav id="nav" class="pad">
   <div class="l"><a class="cap" href="#gallery">Gallery</a><a class="cap" href="https://www.instagram.com/runway_bali/">Instagram</a></div>
   <a class="mark" href="#top">Runway</a>
-  <div class="r"><a class="cap" href="#sidemen">Sidemen</a><a class="cap" href="#stay">Reserve</a></div>
+  <div class="r"><a class="cap" href="#sidemen">Sidemen</a><a class="cap" href="#stay">Availability</a></div>
 </nav>
 
 <main>
@@ -127,8 +127,8 @@ select{background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 
 </style>
 <section class="stay pad" id="stay">
   <div class="in">
-    <h2 class="serif">Reserve your stay</h2>
-    <p class="sub">Send your dates. Our team in Sidemen will reply on WhatsApp.</p>
+    <h2 class="serif">Check availability</h2>
+    <p class="sub">Send us your dates. Our team in Sidemen will confirm availability and rates on WhatsApp.</p>
     <form id="f" novalidate>
       <label class="cap">Arrival<input id="cin" type="date"></label>
       <label class="cap">Departure<input id="cout" type="date"></label>
@@ -137,7 +137,7 @@ select{background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 
       <div class="sum" id="sum"></div>
       <p class="err" id="err" role="alert"></p>
       <div class="acts">
-        <a class="send cap" id="sendWa" href="#stay">Request via WhatsApp</a>
+        <a class="send cap" id="sendWa" href="#stay">Check availability on WhatsApp</a>
         <div class="alt"><a id="sendMail" href="#stay">Email</a><button type="button" id="copy">Copy</button></div>
       </div>
     </form>
@@ -201,14 +201,14 @@ $('cin').min=today;$('cout').min=today;
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=s=>parse(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const nights=()=>$('cin').value&&$('cout').value?Math.round((parse($('cout').value)-parse($('cin').value))/864e5):0;
-const msg=()=>{const n=nights();return ["Reservation request — Runway Bali","",
+const msg=()=>{const n=nights();return ["Availability enquiry — Runway Bali","",
   "Dates: "+fmt($('cin').value)+" – "+fmt($('cout').value)+" ("+n+" night"+(n>1?"s":"")+")",
   "Guests: "+$('guests').value,"Name: "+($('name').value.trim()||'-')].join('\n')};
 const check=()=>!$('cin').value||!$('cout').value?'Please choose your dates.':nights()<1?'Departure must be after arrival.':'';
 const update=()=>{
   if($('cin').value)$('cout').min=$('cin').value;
   const n=nights();$('sum').textContent=n>0?`${n} night${n>1?'s':''}`:'';
-  if(!check()){const b=encodeURIComponent(msg());$('sendWa').href=wa+'?text='+b;$('sendMail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Reservation request — Runway Bali')}&body=${b}`;$('err').textContent=''}
+  if(!check()){const b=encodeURIComponent(msg());$('sendWa').href=wa+'?text='+b;$('sendMail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Availability enquiry — Runway Bali')}&body=${b}`;$('err').textContent=''}
 };
 $('f').addEventListener('input',update);$('f').addEventListener('change',update);
 $('f').addEventListener('submit',e=>e.preventDefault());
